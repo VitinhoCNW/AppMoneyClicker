@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Clicker Pro 🔥</title>
+    
+    <meta name="google-adsense-account" content="ca-pub-3831248423876756">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3831248423876756" crossorigin="anonymous"></script>
+    
+    <style>
+        :root { 
+            --primary: #22c55e; --bg: #0b1120; --surface: #1e293b; 
+            --gold: #fbbf24; --fire: #f97316; --premium: #ef4444;
+            --turbo: #a855f7; --telegram: #0088cc;
+        }
+
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+        .app-container { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+        
+        .ad-banner { background: #000; min-height: 65px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #222; }
+        
+        .main-content { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; }
+        .screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; position: absolute; overflow-y: auto; padding: 20px 10px; box-sizing: border-box; }
+        .active { display: flex; }
+
+        .login-card { background: linear-gradient(145deg, #1e293b, #0f172a); padding: 25px; border-radius: 24px; width: 85%; max-width: 340px; text-align: center; border: 1px solid rgba(255,255,255,0.05); margin: auto; }
+        .login-input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 12px; border: 1px solid #334155; background: rgba(15, 23, 42, 0.6); color: white; box-sizing: border-box; outline: none; }
+        
+        /* TERMOS DE USO ESTILIZADOS */
+        .terms-box { background: var(--surface); padding: 20px; border-radius: 20px; width: 90%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        .terms-scroll { height: 320px; overflow-y: scroll; font-size: 0.75rem; color: #cbd5e1; margin: 15px 0; padding-right: 10px; line-height: 1.6; text-align: left; scrollbar-width: thin; }
+        .terms-scroll b { color: var(--gold); display: block; margin-top: 12px; font-size: 0.8rem; border-bottom: 1px solid #334155; padding-bottom: 2px; }
+
+        .balance-display { font-size: 2.5rem; color: var(--primary); font-weight: 800; margin-top: 60px; text-shadow: 0 0 15px rgba(34, 197, 94, 0.3); }
+        #main-btn { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--gold), #d97706); border: 8px solid #b45309; font-size: 60px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 15px 0; transition: 0.1s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #main-btn:active { transform: scale(0.9); }
+        
+        .energy-bar { width: 200px; height: 14px; background: #1e293b; border-radius: 10px; overflow: hidden; border: 1px solid #000; }
+        #energy-fill { width: 100%; height: 100%; background: var(--gold); transition: 0.3s; }
+        
+        .boost-card { position: absolute; width: 65px; height: 65px; background: var(--surface); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: bold; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); }
+        .pos-lt { top: 25%; left: 15px; border-color: var(--fire); }
+        .pos-rm { top: 35%; right: 15px; border-color: var(--premium); }
+        .pos-lb { bottom: 25%; left: 15px; border-color: var(--turbo); }
+
+        .btn-main { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-main:disabled { background: #334155 !important; opacity: 0.5; cursor: not-allowed; }
+
+        .telegram-banner { 
+            background: linear-gradient(90deg, #0088cc, #00aaff); 
+            color: white; padding: 12px 25px; border-radius: 50px; 
+            font-size: 0.8rem; font-weight: 800; text-decoration: none; 
+            position: absolute; top: 20px; z-index: 50;
+            box-shadow: 0 0 20px rgba(0, 136, 204, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: pulse-blue 2s infinite;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        @keyframes pulse-blue {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* HISTÓRICO ESTILIZADO */
+        .history-container { width: 100%; max-height: 150px; overflow-y: auto; margin-top: 15px; text-align: left; }
+        .history-item { background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid var(--primary); font-size: 0.7rem; }
+        .status-pendente { color: var(--gold); font-weight: bold; }
+
+        #ad-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 99999; flex-direction: column; align-items: center; justify-content: center; }
+        #loading-screen { background: var(--bg); z-index: 10000; display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; }
+    </style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <h2 style="color:var(--primary);">CARREGANDO...</h2>
+</div>
+
+<div class="app-container">
+    <div class="ad-banner">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3831248423876756" data-ad-slot="1082171087" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="main-content">
+        <div id="login-screen" class="screen">
+            <div class="login-card">
+                <h2 id="auth-title">Money Pro 🔥</h2>
+                <input type="email" id="email" class="login-input" placeholder="Seu E-mail">
+                <input type="password" id="pass" class="login-input" placeholder="Sua Senha">
+                <div style="margin:10px 0; text-align:left;">
+                    <label style="display:flex; align-items:start; gap:8px; cursor:pointer;">
+                        <input type="checkbox" id="terms-accept">
+                        <span style="font-size: 0.65rem; color: #94a3b8;">Li e concordo com os <strong style="color:var(--primary); text-decoration:underline;" onclick="event.stopPropagation(); changeScreen('terms-screen')">Termos de Uso e Política de Saque</strong>.</span>
+                    </label>
+                </div>
+                <div style="display:flex; gap:10px">
+                    <button class="btn-main" id="btn-auth" onclick="handleAuth()">ENTRAR</button>
+                    <button id="btn-toggle" style="flex:1; background:transparent; color:white; border:1px solid #475569; border-radius:12px; font-size: 0.65rem;" onclick="toggleAuth()">CADASTRAR</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="terms-screen" class="screen">
+            <div class="terms-box">
+                <h3 style="color:var(--gold); text-align:center; margin:0; font-size:1rem;">📜 TERMOS E CONDIÇÕES</h3>
+                <div class="terms-scroll">
+                    <b>1. OBJETIVO DO SOFTWARE</b> O Money Clicker Pro é um aplicativo de entretenimento gamificado. O usuário gera recompensas virtuais assistindo anúncios e clicando na moeda.
+                    <b>2. SISTEMA DE MONETIZAÇÃO</b> Os pagamentos são financiados exclusivamente pela receita publicitária. Sem anúncios exibidos, não há geração de fundos para resgate.
+                    <b>3. REQUISITOS PARA SAQUE (PIX)</b>
+                    • Valor mínimo: <b>R$ 50,00</b>.
+                    • Prazo: Até 10 dias úteis para análise de fraude.
+                    • Chave PIX: Deve ser obrigatoriamente um <b>CPF</b> válido.
+                    <b>4. POLÍTICA DE SEGURANÇA</b> O uso de Auto-Clickers, VPNs, Emuladores ou qualquer tentativa de burlar os anúncios resultará no <b>bloqueio permanente</b> da conta e anulação do saldo.
+                    <b>5. PRIVACIDADE</b> Seus dados de e-mail são usados apenas para autenticação via Firebase. Não compartilhamos informações com terceiros.
+                    <b>6. ACEITAÇÃO</b> Ao clicar em "Aceito", você confirma ter 18 anos ou mais e concorda com todas as regras acima citadas.
+                </div>
+                <button class="btn-main" onclick="changeScreen('login-screen')">ESTOU DE ACORDO</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <a href="https://t.me/seu_link_aqui" target="_blank" class="telegram-banner">🚀 COMUNIDADE OFICIAL 🚀</a>
+            <div class="balance-display">R$ <span id="balance">0.0000</span></div>
+            
+            <div id="btn-triple" class="boost-card pos-lt" onclick="startAd(30, 'triple')"><span>🔥</span>3X LUCRO <div id="t-triple" style="color:var(--gold)">OFF</div></div>
+            <div class="boost-card pos-rm" onclick="startAd(30, 'reward')"><span>💰</span>+R$ 0,10 <div style="color:var(--gold)">VÍDEO</div></div>
+            <div id="btn-turbo" class="boost-card pos-lb" onclick="startAd(30, 'turbo')"><span>⚡</span>4X TANQUE <div id="t-turbo" style="color:var(--gold)">OFF</div></div>
+            
+            <div id="main-btn" onclick="addMoney()">💰</div>
+            <div class="energy-bar"><div id="energy-fill"></div></div>
+            <div id="energy-text" style="font-size:0.75rem; margin-top:8px;">Energia: 30 / 30</div>
+            
+            <div style="display:flex; gap:10px; margin-top:35px;">
+                <button class="btn-main" style="width:auto; padding:12px 25px; background:var(--premium);" onclick="changeScreen('pix-screen')">ÁREA PIX 💳</button>
+                <button class="btn-main" style="width:auto; padding:12px 25px; background:#475569;" onclick="logout()">SAIR</button>
+            </div>
+        </div>
+
+        <div id="pix-screen" class="screen">
+            <div class="login-card">
+                <h3 style="color:var(--primary); margin:0 0 15px 0;">SOLICITAR RESGATE</h3>
+                <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 12px; margin-bottom: 15px;">
+                    <small style="color:#94a3b8;">Saldo Disponível:</small>
+                    <div style="color:var(--primary); font-size:1.8rem; font-weight:bold;">R$ <span id="balance-pix">0.0000</span></div>
+                </div>
+                
+                <input type="number" id="withdraw-amount" class="login-input" placeholder="Valor (Mínimo R$ 50)" oninput="validateWithdraw()">
+                <input type="number" id="cpf-field" class="login-input" placeholder="Chave PIX (Somente CPF)" oninput="validateWithdraw()">
+                
+                <p style="font-size:0.55rem; color:var(--fire); margin: 5px 0;">* Pagamentos realizados apenas para o titular do CPF.</p>
+                
+                <button disabled id="btn-sacar" class="btn-main" onclick="requestWithdraw()">SOLICITAR PIX</button>
+                
+                <div style="width:100%; margin-top:20px;">
+                    <h4 style="font-size:0.7rem; border-bottom:1px solid #334155; padding-bottom:5px; margin-bottom:10px; text-align:left; color:var(--gold);">HISTÓRICO DE SAQUES</h4>
+                    <div id="history-list" class="history-container">
+                        <small style="color:#475569;">Nenhum saque solicitado.</small>
+                    </div>
+                </div>
+                
+                <button onclick="changeScreen('game-screen')" style="background:none; border:none; color:white; margin-top:15px; text-decoration:underline; font-size:0.8rem; cursor:pointer;">Voltar ao Jogo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ad-overlay">
+    <div id="ad-status" style="color:var(--gold)">AGUARDE O ANÚNCIO...</div>
+    <div id="ad-timer" style="font-size:4rem; font-weight:bold;">30</div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDrqfWRqS2GmzvCXgMFryXKhWG3BCj2QtE",
+      authDomain: "moneyclickerpro.firebaseapp.com",
+      projectId: "moneyclickerpro",
+      storageBucket: "moneyclickerpro.firebasestorage.app",
+      messagingSenderId: "501966763876",
+      appId: "1:501966763876:web:0353640192f2339a53ac71"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let userData = { balance: 0, clicks: 30 };
+    let currentUid = null;
+    let isLogin = true;
+    let multiplier = 1;
+    let maxClicks = 30;
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            currentUid = user.uid;
+            await loadUserData();
+            changeScreen('game-screen');
+        } else {
+            changeScreen('login-screen');
+        }
+        document.getElementById('loading-screen').style.display = 'none';
+    });
+
+    window.handleAuth = async () => {
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('pass').value;
+        if (!email || !pass) return alert("Preencha todos os campos!");
+        try {
+            if (isLogin) { await signInWithEmailAndPassword(auth, email, pass); }
+            else {
+                if(!document.getElementById('terms-accept').checked) return alert("Aceite os termos para continuar!");
+                const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                await setDoc(doc(db, "users", cred.user.uid), { balance: 0, clicks: 30 });
+            }
+        } catch (e) { alert("Erro na autenticação: " + e.message); }
+    };
+
+    async function loadUserData() {
+        const d = await getDoc(doc(db, "users", currentUid));
+        if (d.exists()) { userData = d.data(); updateUI(); }
+    }
+
+    window.addMoney = async () => {
+        if (userData.clicks > 0) {
+            userData.balance += (0.0001 * multiplier);
+            userData.clicks--;
+            updateUI();
+            await updateDoc(doc(db, "users", currentUid), { balance: userData.balance });
+            if (userData.clicks === 0) startAd(5, 'reload');
+        }
+    };
+
+    window.requestWithdraw = async () => {
+        const val = parseFloat(document.getElementById('withdraw-amount').value);
+        const cpf = document.getElementById('cpf-field').value;
+        
+        try {
+            await addDoc(collection(db, "withdraws"), {
+                uid: currentUid, 
+                amount: val, 
+                cpf: cpf, 
+                status: "PENDENTE", 
+                date: new Date().getTime()
+            });
+            userData.balance -= val;
+            await updateDoc(doc(db, "users", currentUid), { balance: userData.balance });
+            alert("Solicitação enviada com sucesso!");
+            loadHistory();
+            updateUI();
+            document.getElementById('withdraw-amount').value = "";
+            document.getElementById('cpf-field').value = "";
+            changeScreen('game-screen');
+        } catch(e) { alert("Erro ao solicitar: " + e.message); }
+    };
+
+    async function loadHistory() {
+        const list = document.getElementById('history-list');
+        list.innerHTML = "<small style='color:#475569;'>Carregando...</small>";
+        try {
+            const q = query(collection(db, "withdraws"), where("uid", "==", currentUid), orderBy("date", "desc"));
+            const snap = await getDocs(q);
+            list.innerHTML = "";
+            if(snap.empty) list.innerHTML = "<small style='color:#475569;'>Nenhum saque solicitado.</small>";
+            snap.forEach(doc => {
+                const d = doc.data();
+                const date = new Date(d.date).toLocaleDateString();
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `<div><b>R$ ${d.amount.toFixed(2)}</b><br><span style='font-size:0.6rem; opacity:0.6'>${date}</span></div><div class='status-pendente'>${d.status}</div>`;
+                list.appendChild(item);
+            });
+        } catch(e) { list.innerHTML = "<small style='color:#475569;'>Histórico indisponível.</small>"; }
+    }
+
+    window.changeScreen = (s) => {
+        document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+        document.getElementById(s).classList.add('active');
+        if(s === 'pix-screen') {
+            document.getElementById('balance-pix').innerText = userData.balance.toFixed(4);
+            loadHistory();
+        }
+    };
+
+    window.startAd = (sec, type) => {
+        const overlay = document.getElementById('ad-overlay');
+        const timerLabel = document.getElementById('ad-timer');
+        let timeLeft = sec;
+        overlay.style.display = 'flex';
+        const interval = setInterval(() => {
+            timeLeft--;
+            timerLabel.innerText = timeLeft;
+            if(timeLeft <= 0) {
+                clearInterval(interval);
+                overlay.style.display = 'none';
+                if(type === 'reward') userData.balance += 0.10;
+                else if(type === 'triple') activateBoost('triple', 60);
+                else if(type === 'turbo') activateBoost('turbo', 120);
+                userData.clicks = maxClicks;
+                updateUI();
+                updateDoc(doc(db, "users", currentUid), { balance: userData.balance, clicks: userData.clicks });
+            }
+        }, 1000);
+    };
+
+    function activateBoost(type, duration) {
+        let time = duration;
+        const label = document.getElementById(`t-${type}`);
+        if(type === 'triple') multiplier = 3; else maxClicks = 120;
+        const t = setInterval(() => {
+            time--;
+            label.innerText = time + "s";
+            if(time <= 0) {
+                clearInterval(t);
+                label.innerText = "OFF";
+                if(type === 'triple') multiplier = 1; else maxClicks = 30;
+                updateUI();
+            }
+        }, 1000);
+    }
+
+    window.validateWithdraw = () => {
+        const val = parseFloat(document.getElementById('withdraw-amount').value);
+        const cpf = document.getElementById('cpf-field').value;
+        const btn = document.getElementById('btn-sacar');
+        btn.disabled = !(val >= 50 && val <= userData.balance && cpf.length === 11);
+    };
+
+    window.toggleAuth = () => {
+        isLogin = !isLogin;
+        document.getElementById('auth-title').innerText = isLogin ? "Money Pro 🔥" : "Nova Conta 🚀";
+        document.getElementById('btn-auth').innerText = isLogin ? "ENTRAR" : "CADASTRAR";
+    };
+
+    window.logout = () => signOut(auth);
+
+    function updateUI() {
+        document.getElementById('balance').innerText = userData.balance.toFixed(4);
+        document.getElementById('energy-text').innerText = `Energia: ${userData.clicks} / ${maxClicks}`;
+        document.getElementById('energy-fill').style.width = (userData.clicks/maxClicks*100) + "%";
+    }
+</script>
+</body>
+</html>
